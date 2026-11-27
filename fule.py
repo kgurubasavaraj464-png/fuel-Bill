@@ -10,9 +10,24 @@ def calculate_fuel_cost(fuel_type, quantity, price):
         total = quantity * price
 
     else:
-        return 0
+        return {
+            "total": 0,
+            "discount": 0,
+            "payable": 0
+        }
 
-    return total
+    if total > 2000:
+        discount = total * 5 / 100
+    else:
+        discount = 0
+
+    payable = total - discount
+
+    return {
+        "total": total,
+        "discount": discount,
+        "payable": payable
+    }
 
 
 if __name__ == "__main__":
@@ -25,10 +40,12 @@ if __name__ == "__main__":
     quantity = float(sys.argv[2])
     price = float(sys.argv[3])
 
-    total = calculate_fuel_cost(fuel_type, quantity, price)
+    bill = calculate_fuel_cost(fuel_type, quantity, price)
 
     print("Petrol Pump Fuel Bill")
     print("Fuel Type:", fuel_type)
     print("Quantity:", quantity, "Litres")
     print("Price Per Litre: Rs.", price)
-    print("Total Fuel Cost: Rs.", total)
+    print("Total Fuel Cost: Rs.", bill["total"])
+    print("Discount: Rs.", bill["discount"])
+    print("Final Payable Amount: Rs.", bill["payable"])
